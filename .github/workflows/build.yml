@@ -5,10 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip PigonVisuals-Quellcode.zip
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.5.1' }
       - run: gradle build
+        working-directory: PigonVisuals
       - uses: actions/upload-artifact@v4
-        with: { name: PigonVisuals, path: build/libs/*.jar }
+        with: { name: PigonVisuals, path: PigonVisuals/build/libs/*.jar }
