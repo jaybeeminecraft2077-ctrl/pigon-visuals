@@ -1,0 +1,16 @@
+name: decompile
+on: [push, workflow_dispatch]
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - run: curl -fLO https://repo1.maven.org/maven2/org/vineflower/vineflower/1.11.1/vineflower-1.11.1.jar
+      - run: |
+          mkdir -p out/original out/src
+          unzip pigon-visuals-1.8.0.jar -d out/original
+          java -jar vineflower-1.11.1.jar out/original out/src
+      - uses: actions/upload-artifact@v4
+        with: { name: Quellcode-1.8.0, path: out }
